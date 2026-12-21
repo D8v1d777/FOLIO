@@ -7,7 +7,7 @@ Folio is a local-first personal digital bookshelf for Android and desktop. It tu
 > Planning-first starter scaffold. Core import, scanning, metadata, and database features are not implemented yet.
 
 ## Stack
-Tauri 2 + Rust + Svelte 5 + TypeScript + Vite + SQLite.
+Tauri 2 + Svelte 5 + TypeScript + Vite + Rust-owned SQLite.
 
 | Layer | Choice |
 |---|---|
@@ -15,9 +15,11 @@ Tauri 2 + Rust + Svelte 5 + TypeScript + Vite + SQLite.
 | Core | Rust |
 | UI | Svelte 5 + TypeScript |
 | Bundler | Vite |
-| Catalogue | SQLite |
+| Catalogue | SQLite via Rust repository (rusqlite + bundled SQLite; platform build proof required) |
+| Android native access | Kotlin Tauri mobile plugin + Storage Access Framework |
+| Application boundary | Typed Tauri IPC; no frontend SQL or direct filesystem access |
 | Desktop discovery | Rust `notify` crate |
-| Android access | Storage Access Framework |
+| Android access | Kotlin Tauri plugin using Storage Access Framework |
 | Initial formats | PDF, EPUB |
 
 ## Product rules
@@ -43,6 +45,10 @@ Claude Code must read the root [`CLAUDE.md`](CLAUDE.md) before making changes. I
 - [Research and asset workflow](docs/RESEARCH_AND_ASSET_WORKFLOW.md)
 - [Claude Code entry prompt](docs/CLAUDE_CODE_PROMPT.md)
 - [Claude Code handoff](docs/CLAUDE_HANDOFF.md)
+
+## Architecture and delivery
+
+The normative architecture is in [Architecture](docs/ARCHITECTURE.md). The delivery plan includes a mandatory architecture proof phase before product implementation; see [Roadmap](docs/ROADMAP.md). Android SAF, database cross-compilation, and Windows file access must be proven on target platforms rather than assumed.
 
 ## Development
 Prerequisites: Node.js LTS, Rust stable, Tauri 2 prerequisites for your OS, Android Studio + Android SDK for Android builds.
