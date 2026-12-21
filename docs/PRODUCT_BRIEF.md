@@ -16,18 +16,18 @@ Books land in Downloads, browser folders, desktop folders, and external drives. 
 7. Optionally copy or move books into a managed folder after explicit confirmation.
 
 ## MVP
-- Manual multi-file import for PDF and EPUB.
-- Local SQLite catalogue.
-- Cover grid and generated fallback covers.
-- Search, sorting, favourites, book detail.
-- Open with system reader.
-- Remove catalogue entry without deleting source.
-- Desktop selected-folder scanning.
-- Android document picker import.
-- Light/dark themes and responsive layouts.
+- Manual multi-file import for PDF and EPUB on Windows and Android.
+- Rust-owned local SQLite catalogue with versioned migrations.
+- Cover-first library grid and generated fallback covers.
+- Search, sorting, favourites, book details, and open with the system reader.
+- Remove a catalogue entry without deleting the source file.
+- Responsive desktop and Android layouts with honest loading, empty, and error states.
 
-## Later
-Collections, tags, desktop folder watching, relinking missing files, reading progress, backup/export, optional sync.
+## Post-MVP
+- Desktop selected-folder scanning and folder watching.
+- Collections and tags.
+- Missing-file reconciliation and relinking.
+- Reading progress, backup/export, and optional sync only after separate privacy and data-format decisions.
 
 ## Non-goals
 No mandatory account, cloud sync, telemetry, ads, social features, AI summaries, DRM circumvention, or full reader in MVP.
