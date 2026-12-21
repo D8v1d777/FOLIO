@@ -1,7 +1,7 @@
 # Folio — UX & Visual Specification
 
 ## Design concept
-A quiet, tactile digital bookshelf. Book covers are the primary content, like physical record sleeves. Playful Kiwi/Chibi-inspired details belong in empty states and small illustrations, while the overall interface remains editorial and polished.
+A quiet, tactile digital bookshelf. Book covers are the primary content, like physical record sleeves. Playful kawaii/chibi-inspired details belong in empty states and small illustrations, while the overall interface remains editorial and polished.
 
 ## Visual language
 - Rounded square cover tiles.
@@ -22,7 +22,7 @@ Status: indexing and missing-file feedback.
 Top app bar, responsive two/three-column cover grid, bottom navigation, floating import action, full-screen detail view or bottom sheet.
 
 ## Book tile
-Cover art fills square with safe crop. Show format label when useful. Title and author below. Selection state must be accessible. Long-press/right-click actions: Open, Details, Add to collection, Remove from library.
+Present each cover inside a square sleeve while preserving its original aspect ratio; do not crop important title/author text. Show format label when useful. Title and author below. Selection state must be accessible. Long-press/right-click actions: Open, Details, Add to collection, Remove from library.
 
 ## Screens
 1. Library home
