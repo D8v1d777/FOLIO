@@ -2,7 +2,7 @@
 
 **Every book deserves a place.**
 
-Folio is a local-first personal digital bookshelf for Android and desktop. It turns scattered EPUB and PDF downloads into a calm, visual library of square, album-cover-like book cards.
+Folio is a local-first personal digital bookshelf for Android and desktop. It turns scattered EPUB and PDF downloads into a calm, visual library of cover-first book cards.
 
 > Planning-first starter scaffold. Core import, scanning, metadata, and database features are not implemented yet.
 
@@ -29,12 +29,20 @@ Tauri 2 + Rust + Svelte 5 + TypeScript + Vite + SQLite.
 - No account, mandatory sync, analytics, ads, or AI features in MVP.
 - Low overhead: no Electron, no polling loop, no always-on background service.
 
+## Project instructions
+Claude Code must read the root [`CLAUDE.md`](CLAUDE.md) before making changes. It defines permanent constraints, required workflow, anti-hallucination rules, agent boundaries, and completion contract.
+
 ## Documentation
 - [Product brief](docs/PRODUCT_BRIEF.md)
+- [Decision log](docs/DECISION_LOG.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [UX specification](docs/UX_SPEC.md)
+- [Visual design direction](docs/VISUAL_DESIGN_DIRECTION.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Claude Code instructions](docs/CLAUDE_CODE_PROMPT.md)
+- [Engineering/design acceptance gates](docs/ACCEPTANCE_GATES.md)
+- [Research and asset workflow](docs/RESEARCH_AND_ASSET_WORKFLOW.md)
+- [Claude Code entry prompt](docs/CLAUDE_CODE_PROMPT.md)
+- [Claude Code handoff](docs/CLAUDE_HANDOFF.md)
 
 ## Development
 Prerequisites: Node.js LTS, Rust stable, Tauri 2 prerequisites for your OS, Android Studio + Android SDK for Android builds.
