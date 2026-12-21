@@ -120,3 +120,39 @@ For each visible control, record its behaviour.
 | Platform test | Device/OS and steps | PASS / FAIL / NOT RUN | Observed result |
 | Visual review | Viewports/screens | PASS / FAIL / NOT RUN | Screenshots/path if actually created |
 | Diff review | Git command | PASS / FAIL / NOT RUN | Files reviewed |
+
+
+## Gate 8 — Architecture and platform boundaries
+- [ ] Rust is the sole owner of domain rules, persistence, import orchestration, and metadata processing.
+- [ ] Frontend uses typed services/DTOs and cannot issue SQL or arbitrary filesystem operations.
+- [ ] Android SAF is implemented by a Kotlin Tauri mobile plugin; content URIs remain opaque.
+- [ ] Windows and Android implementations satisfy the same documented document-source contract.
+- [ ] No microservices, permanent daemon, polling loop, or unnecessary process is introduced.
+- [ ] SQLite crate/configuration is proven on Windows and Android before product work depends on it.
+- [ ] Platform-specific APIs have official-source evidence and a minimal proof test.
+
+**Fail condition:** platform paths are guessed, Android content URIs are treated as filesystem paths, or architecture boundaries are bypassed.
+
+## Gate 9 — Reliability and resource bounds
+- [ ] Every import/parser/cache operation has explicit size, concurrency, and memory bounds.
+- [ ] Cancellation and cleanup are tested on success, failure, and cancellation paths.
+- [ ] Corrupt, malformed, oversized, and adversarial PDF/EPUB inputs fail safely per file.
+- [ ] ZIP/EPUB extraction prevents path traversal and decompression/resource exhaustion.
+- [ ] Database migrations are transactional and tested from supported prior versions.
+- [ ] Database writes are serialised; no synchronous database/parser/file work blocks the UI thread.
+- [ ] Cache is bounded and regenerable; source files are never used as cache storage.
+- [ ] Startup, idle memory, import peak memory, and large-library behaviour are measured on target hardware before performance claims.
+- [ ] No background work continues after app close unless explicitly approved as a product requirement.
+
+**Fail condition:** unbounded work, unhandled cancellation/cleanup, data corruption, UI-thread blocking, or unsupported performance claims.
+
+## Gate 10 — Planning and change control
+- [ ] Plan names the user outcome, in-scope/out-of-scope work, impacted modules, dependencies/API versions, data flow, and failure states.
+- [ ] Plan lists exact files/modules expected to change and identifies risky migrations or platform changes.
+- [ ] Acceptance criteria are observable and testable; tests are mapped to each criterion.
+- [ ] Work is split into small vertical slices with explicit stop conditions.
+- [ ] New dependencies have a written necessity and platform-support check.
+- [ ] Architecture or data-model changes include an ADR/decision-log update before implementation.
+- [ ] No speculative future-proofing, unrelated refactor, or silent scope expansion.
+
+**Fail condition:** coding begins without a reviewable plan, or implementation diverges from the approved plan without reconciliation.
