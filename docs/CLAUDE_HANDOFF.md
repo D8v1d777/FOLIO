@@ -51,3 +51,32 @@
 3. Ask it to perform only Phase 0 foundation verification.
 4. Require the plan before edits, then exact command evidence and an updated handoff.
 5. Do not begin Phase 1 or merge PR #1 until the Phase 0 evidence is reviewed and the user explicitly approves.
+
+
+## 2026-12-21 — Planning, architecture, and language audit
+
+- Status: documentation updates committed; application code and platform compatibility remain UNVERIFIED.
+- Audit findings corrected:
+  - Previous architecture listed a technology stack but did not define strict frontend/IPC/domain/persistence/platform boundaries.
+  - Android SAF was named without specifying the native Kotlin plugin bridge, opaque URI contract, persisted grant lifecycle, or restart/provider tests.
+  - SQLite ownership was ambiguous; frontend SQL access could bypass domain rules.
+  - Phase 1 combined too many unrelated capabilities; Android and Windows architecture risks were not proven before feature implementation.
+  - Product brief and roadmap disagreed about whether desktop folder scanning was MVP; this is now post-MVP Phase 2.
+  - UX copy contained “Kiwi” instead of “kawaii” and described square cover cropping inconsistently.
+- Updated architecture: Tauri 2 modular monolith; Svelte/TypeScript presentation; Rust-owned domain, import and SQLite repository; Windows Rust adapter; Kotlin Tauri mobile plugin for Android SAF; typed IPC; bounded foreground workers and cache; explicit parser, cancellation, migration, and recovery requirements.
+- Database choice: rusqlite + bundled SQLite selected behind a Rust repository, but Windows and Android build proof is mandatory before relying on it. If Android cross-compilation fails, keep the Rust-only repository boundary and record a reviewed alternative.
+- Roadmap now has Phase 0 build/CI, Phase 0.5 mandatory architecture proof, then small Phase 1 vertical slices. Desktop scanning/watchers and collections/tags are explicitly later work.
+- Added architecture, reliability/resource-bound, and planning/change-control acceptance gates. Root Claude instructions now require a real plan with module map, API evidence, data flow, error states, tests, and bounded slices.
+- Language corrections: corrected “Kiwi/Chibi” to “kawaii/chibi”; clarified cover aspect-ratio behaviour; clarified MVP/post-MVP boundaries.
+- Official technical references checked:
+  - Tauri mobile plugins: https://v2.tauri.app/develop/plugins/develop-mobile/
+  - Tauri architecture: https://v2.tauri.app/concept/architecture/
+  - Tauri SQL plugin platform support: https://v2.tauri.app/plugin/sql/
+  - Tauri capabilities: https://v2.tauri.app/security/capabilities/
+  - Android document selection: https://developer.android.com/training/data-storage/use-cases
+  - Android document URI contract: https://developer.android.com/reference/android/provider/DocumentsContract
+  - rusqlite bundled SQLite guidance: https://github.com/rusqlite/rusqlite
+- Repository branch head verified from GitHub API: `015c7d3a565c8b126ace8e92ae6c02219a2e96fc`.
+- PR #1 remains open and draft, not merged; base is `main` at `da77c14cae9ae636fc28769ee2079c120e5b31fa`.
+- Workflow runs for this head: none returned. No frontend build, Rust checks, Android build, Windows build, or device test was run in this documentation task.
+- Next safe action: have Claude Code re-read the updated docs, inspect the real scaffold, and perform Phase 0 only. After that, separately approve Phase 0.5 architecture proof. Do not begin feature implementation or merge until proof and CI are reviewed.
