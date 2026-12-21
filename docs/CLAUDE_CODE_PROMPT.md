@@ -1,33 +1,29 @@
-# Claude Code — Folio Project Instructions
+# Claude Code — Folio Implementation Entry Point
 
-Read README.md and all documents in docs/ before editing.
+This is a short task entry point. The permanent rules live in the root `CLAUDE.md`.
 
-You are implementing Folio: a local-first visual bookshelf for Android and desktop.
+## Mandatory start
+1. Read `CLAUDE.md` completely.
+2. Read every document listed in its `mandatory_reading` section.
+3. Inspect current Git branch, status, recent commits, project files, scripts, and CI state.
+4. Read `docs/CLAUDE_HANDOFF.md`; verify its statements against the repository rather than assuming they remain current.
 
-## Fixed decisions
-- Tauri 2 + Rust + Svelte 5 + TypeScript + Vite + SQLite.
-- Android and Windows first; Linux secondary.
-- PDF and EPUB first.
-- Offline core; no account, cloud sync, analytics, ads, AI features, or built-in reader in MVP.
-- Import indexes files in place. Never move/copy/rename/delete source files by default.
-- Removing a library entry never deletes its source.
-- Android file access uses SAF/document-provider APIs.
-- Desktop scans/watchers only touch folders explicitly selected by the user.
-- Avoid Electron, heavyweight UI kits, polling, and always-on background services.
-- Measure actual release memory/startup; do not invent performance claims.
+## Fixed implementation objective
+Build Folio as a local-first visual bookshelf for Windows desktop and Android using the accepted Tauri 2 + Rust + Svelte 5 + TypeScript + Vite + SQLite architecture. The product and visual constraints in `CLAUDE.md`, `docs/DECISION_LOG.md`, `docs/PRODUCT_BRIEF.md`, `docs/ARCHITECTURE.md`, `docs/UX_SPEC.md`, and `docs/VISUAL_DESIGN_DIRECTION.md` are binding.
 
-## Workflow
-1. Inspect current branch and project state.
-2. Identify current roadmap phase.
-3. Present a concise plan, files to change, risks, and acceptance criteria.
-4. Implement only that phase.
-5. Run formatting, lint, type-check, unit tests, Rust checks, and relevant builds.
-6. Fix failures introduced by your changes.
-7. Review diff for scope creep, destructive operations, security, and resource use.
-8. Update roadmap only with evidence.
-9. Report changed files, commands, results, remaining risks, next step.
+## Mandatory working method
+Use the full Context → Reconcile → Plan → Implement → Test → Review → Fix → Retest → Handoff loop from `CLAUDE.md`. Present the plan and acceptance criteria before code changes. Work on only the current roadmap phase. Do not start the next phase automatically.
 
-## First task
-Phase 0 only. Verify and correct the starter configuration for a working Windows desktop dev build. Add CI checks for frontend and Rust where practical. Do not implement imports, scanning, database, or advanced visual polish yet. Stop and report evidence when Phase 0 exit criteria are met.
+## First authorised task — Phase 0
+Phase 0 is foundation verification only:
+- Verify the existing Tauri 2 + Svelte 5 starter on Windows.
+- Correct only configuration/build issues required for a reliable development build.
+- Verify or repair baseline frontend and Rust CI checks.
+- Record the exact commands, outputs, and platform/toolchain limitations.
+- Do not implement SQLite, imports, scanning, folder watching, metadata extraction, Android SAF, or advanced UI polish in Phase 0.
+- Do not merge the PR or modify `main`.
 
-Do not merge without explicit approval.
+Stop after Phase 0 and report the evidence. Ask before beginning Phase 1.
+
+## Hard completion rule
+Never claim “done”, “working”, “verified”, “green”, or “production-ready” without direct evidence. Use `docs/ACCEPTANCE_GATES.md`. Update `docs/CLAUDE_HANDOFF.md` after the task. If any applicable gate is unmet, report PARTIAL or BLOCKED.
