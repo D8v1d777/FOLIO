@@ -1,0 +1,12 @@
+node_modules
+dist
+.svelte-kit
+src-tauri/target
+src-tauri/gen
+.DS_Store
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
