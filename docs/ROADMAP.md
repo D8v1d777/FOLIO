@@ -1,57 +1,69 @@
-# Folio — Roadmap
+# Folio — Delivery Roadmap
 
-Work one phase at a time. A checkbox is not complete until its exit criteria have been exercised and evidence recorded in `docs/CLAUDE_HANDOFF.md`.
+Move quickly through small, complete vertical slices. A phase is not complete because code exists; its exit criteria must pass and evidence must be recorded in `docs/CLAUDE_HANDOFF.md`.
 
-## Phase 0 — Foundation verification
-- [ ] Verify Tauri 2 + Svelte 5 starter on Windows.
-- [ ] Correct minimum build/configuration issues only.
-- [ ] Add reliable frontend type-check/build CI.
-- [ ] Add Rust format/check CI where supported.
-- [ ] Record platform prerequisites and known limitations.
-Exit: clean Windows desktop development build; relevant CI checks pass. No database or product feature implementation in this phase.
+## Phase 0 — Establish a trustworthy build
+- [ ] Inspect the actual scaffold, scripts, dependencies, lockfiles, Tauri configuration, Android project generation, and CI.
+- [ ] Verify clean Windows desktop development build and production build.
+- [ ] Verify Android toolchain configuration and build a minimal debug APK.
+- [ ] Run frontend type-check/lint/build and Rust format/check/test commands.
+- [ ] Add CI for checks that can run reliably on hosted runners; document device-only checks.
+- [ ] Record exact Node, Rust, Tauri CLI, Android SDK/NDK, JDK, Gradle, and target versions.
+Exit: clean Windows build and Android debug build, baseline CI green, no unexplained scaffold failures. No product features.
 
-## Phase 1 — Visual foundation and manual library
-- [ ] Establish design tokens, app shell, responsive navigation, and Folio app icon.
-- [ ] Build cover-first book grid, reusable book cards, details, and honest empty/loading/error states.
-- [ ] Add SQLite and versioned migrations.
-- [ ] PDF/EPUB native multi-file picker and safe in-place indexing.
-- [ ] Extract title, author, and embedded cover; provide clearly-marked fallback covers.
-- [ ] Search, sort, favourites, details, and open original with system reader.
-- [ ] Remove catalogue entry without deleting source.
-Exit: import 100 books, restart, search, open, favourite, and safely remove catalogue entries. UI actions are backed by real local data.
+## Phase 0.5 — Architecture proof (mandatory before product implementation)
+- [ ] Verify Tauri mobile plugin bridge with a minimal Kotlin command.
+- [ ] Verify Android SAF pick + persist grant + reopen after process restart + open with external reader on a physical device.
+- [ ] Verify Windows native picker and safe open-with-system-reader.
+- [ ] Verify bundled SQLite crate builds and migrates on Windows and Android.
+- [ ] Verify the document-source abstraction works without converting Android URIs to paths.
+- [ ] Record measured build size, cold start, idle memory, and one import memory baseline on target devices.
+Exit: all critical architecture choices are proven or explicitly revised in an approved ADR. No full feature implementation.
 
-## Phase 2 — Desktop discovery
-- [ ] Selected-folder management and recursive scan.
-- [ ] Debounced folder watcher, active only while app runs.
-- [ ] Duplicate detection and reconciliation.
-- [ ] Missing-file/relink states.
-- [ ] Progress and cancellation.
-Exit: supported files added to selected folders appear while app runs; missing files and rescans behave correctly.
+## Phase 1 — Foundation and real manual library
+Deliver in reviewable vertical slices:
+1. **1A — Domain and persistence:** domain types, repository interface, SQLite migrations, migration tests, typed DTOs/errors.
+2. **1B — Real library UI:** design tokens, app shell, responsive navigation, empty/loading/error states, paginated book grid backed by the real repository, original app icon.
+3. **1C — Windows manual import:** native multi-file picker, in-place indexing, metadata/cover pipeline, cancellation, truthful outcomes, open original, safe catalogue removal.
+4. **1D — Android manual import:** Kotlin SAF adapter, persisted grants, bounded document reads, metadata/cover extraction, restart recovery, open original with external reader.
+5. **1E — Core library interactions:** search, sort, favourites, details, format filters, accessibility and keyboard/touch behaviour.
+Exit: on Windows and Android, import PDF and EPUB, restart, see retained records, search/sort/favourite/open, and remove catalogue entries without changing source files. Demonstrate 100 books. Every visible control is real or truthfully disabled.
 
-## Phase 3 — Android
-- [ ] SAF multi-file picker.
-- [ ] Persisted URI permission handling.
-- [ ] Provider edge-case tests and permission revocation handling.
-- [ ] Share-to-Folio import only if reliable and permission-safe.
-Exit: import from Downloads and a third-party document provider, then reopen after restart.
+## Phase 2 — Desktop selected-folder discovery
+- [ ] User-selected root management and recursive scan.
+- [ ] Symlink/reparse-point policy and cycle prevention.
+- [ ] Debounced watcher active only while Folio is open.
+- [ ] Reconciliation, duplicate detection, missing-file and relink states.
+- [ ] Progress, cancellation, manual rescan, watcher recovery after app restart.
+Exit: selected-root scan and watcher correctly reconcile added, renamed, moved, removed, and inaccessible files without escaping selected roots or mutating source files.
 
-## Phase 4 — Organisation and polish
-- [ ] Collections and tags.
-- [ ] Cover replacement.
-- [ ] Light/dark themes and restrained empty-state illustrations.
-- [ ] Accessibility, keyboard, touch-target, and reduced-motion pass.
-Exit: coherent and accessible phone and desktop UX.
+## Phase 3 — Organisation
+- [ ] Collections and tags with transactional updates.
+- [ ] Collection create/rename/delete and book assignment/removal.
+- [ ] Collection mosaics use only actual local book covers.
+Exit: organisation persists across restart; deleting a collection never deletes books or source files.
 
-## Phase 5 — Hardening and release
+## Phase 4 — UX and accessibility polish
+- [ ] Cover replacement and cache invalidation.
+- [ ] Light/dark themes.
+- [ ] Accessibility, keyboard, touch target, reduced-motion, screen-reader, and contrast pass.
+- [ ] Empty-state illustrations and final visual consistency review.
+Exit: complete documented screen/state matrix passes on desktop and Android.
+
+## Phase 5 — Reliability and release
 - [ ] Profile on low-memory Android and 8 GB Windows laptop.
-- [ ] Test 2,000+ records, corrupt files, and migrations.
-- [ ] Backup/export and restore.
-- [ ] Packaging, signing, reproducible release workflow.
-Exit: measured performance with methodology, no known data-loss defects, and reproducible release build.
+- [ ] Test 2,000+ records, large/corrupt files, provider failures, storage exhaustion, and migrations.
+- [ ] Backup/export and restore only after a user-data format is specified.
+- [ ] Packaging, signing, update strategy, reproducible release workflow.
+Exit: measured performance with methodology, no known data-loss defects, reproducible signed release artifacts, and completed release checklist.
 
-## Non-negotiable working rules
-- Plan before implementation; one phase per task.
-- Do not merge until checks are green and the user explicitly approves.
+## Non-negotiable execution rules
+- One phase and one vertical slice per task.
+- Before each slice, inspect and produce a short plan with exact files, dependencies, risks, tests, and exit criteria.
+- Implement the smallest end-to-end path; avoid broad speculative scaffolding.
+- Run checks after each layer, then the full affected suite after integration.
+- No phase checkbox is checked until its exit criteria pass.
+- Do not merge until all required checks are green and the user explicitly approves.
 - Never claim a build/test passed without evidence.
-- Never move, copy, rename, overwrite, or delete source books without explicit user action.
+- Never mutate source books without explicit user action.
 - Update the handoff after every task.
